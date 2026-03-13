@@ -482,6 +482,78 @@ router.get("/category/data", (req, res) => {
         }
     })
 })
+/**
+ * 订单列表接口 order-list
+ * 参数：currPage 当前页码
+ */
+router.get("/order-list", (req, res) => {
+    const currPage = req.query.currPage || 1;
+    const pageSize = 10; // 每页显示10条
+    
+    // 先查询总数
+    const sqlLen = "SELECT COUNT(*) as total FROM orders";
+    sqlFn(sqlLen, null, (lenResult) => {
+        let total = lenResult[0].total;
+        let totalPage = Math.ceil(total / pageSize);
+        
+        // 查询当前页数据
+        const offset = (currPage - 1) * pageSize;
+        const sql = `SELECT * FROM orders ORDER BY id DESC LIMIT ${pageSize} OFFSET ${offset}`;
+        
+        sqlFn(sql, null, (result) => {
+            if (result.length > 0) {
+                res.send({
+                    status: 200,
+                    data: {
+                        list: result,
+                        totalPage: totalPage,
+                        total: total
+                    }
+                });
+            } else {
+                res.send({
+                    status: 500,
+                    msg: "暂无订单数据"
+                });
+            }
+        });
+    });
+});
 
+/**
+ * 退货订单接口 order-back
+ */
+router.get("/order-back", (req, res) => {
+    const currPage = req.query.currPage || 1;
+    const pageSize = 10;
+    
+    // 查询退货订单（假设status=2表示退货）
+    const sqlLen = "SELECT COUNT(*) as total FROM orders WHERE status = 2";
+    sqlFn(sqlLen, null, (lenResult) => {
+        let total = lenResult[0].total;
+        let totalPage = Math.ceil(total / pageSize);
+        
+        const offset = (currPage - 1) * pageSize;
+        const sql = `SELECT * FROM orders WHERE status = 2 ORDER BY id DESC LIMIT ${pageSize} OFFSET ${offset}`;
+        
+        sqlFn(sql, null, (result) => {
+            if (result.length > 0) {
+                res.send({
+                    status: 200,
+                    data: {
+                        list: result,
+                        totalPage: totalPage,
+                        total: total
+                    }
+                });
+            } else {
+                res.send({
+                    status: 500,
+                    msg: "暂无退货订单"
+                });
+            }
+        });
+    });
+});
 
 module.exports = router
