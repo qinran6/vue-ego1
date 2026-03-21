@@ -18,7 +18,7 @@ const OrderList=()=>import('../views/Order/OrderList/index.vue')
 const OrderBack=()=>import('../views/Order/OrderBack/index.vue')
 
 //子级路由
-const AddGoods=()=>import('../views/Goods/GoodsList/AddGoods.vue')
+// const AddGoods=()=>import('../views/Goods/GoodsList/AddGoods.vue')
 
 Vue.use(VueRouter)
 
@@ -46,18 +46,19 @@ const routes = [
             path:'goods-list',
             name:'GoodsList',
             component:GoodsList
-          },{
+          },
+          {
             path:'goods-verify',
             name:'GoodsVerify',
             component:GoodsVerify
           }
         ]
       },
-      {
-        path:'/add-goods',
-        name:'AddGoods',
-        component:AddGoods
-      },
+      // {
+      //   path:'/add-goods',
+      //   name:'AddGoods',
+      //   component:AddGoods
+      // },
       {
         path:'/params',
         name:'Params',

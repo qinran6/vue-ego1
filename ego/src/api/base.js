@@ -1,6 +1,6 @@
 //接口路径配置
 
-import AddGoods from "@/views/Goods/GoodsList/AddGoods.vue";
+// import AddGoods from "@/views/Goods/GoodsList/AddGoods.vue";
 import Login from "@/views/Login/login.vue";
 
 
