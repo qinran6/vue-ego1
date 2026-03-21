@@ -9,7 +9,6 @@ app.use(express.static('upload'))
 
 //路由
 const router=require('./router')
-
 app.use('/api',router)
 
 

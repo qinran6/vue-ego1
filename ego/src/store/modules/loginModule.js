@@ -15,7 +15,7 @@ export default {
         clearUser(state){
             state.userinfo={
                 user:'',
-                token:''
+                token:''//退出登录时清空数据
             }
         }
     },

@@ -4,7 +4,7 @@ import loginModule from './modules/loginModule'
 
 Vue.use(Vuex)
 
-export default new Vuex.Store({
+export default new Vuex.Store({// 创建 Store 实例并导出
   state: {
   },
   getters: {
@@ -14,6 +14,6 @@ export default new Vuex.Store({
   actions: {
   },
   modules: {
-    loginModule
+    loginModule// 注册 loginModule 模块
   }
 })

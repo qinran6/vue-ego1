@@ -3,8 +3,8 @@ const router = express.Router()
 //导入数据库 sqlFn('sql',[],res=>{})
 const sqlFn = require('./mysql')
 //图片需要的模块
-const multer = require('multer')
-const fs = require('fs')
+const multer = require('multer')//处理文件上传 
+const fs = require('fs')//内置的文件系统模块
 //导入模块 jsonwebtoken 密钥
 const jwt=require('jsonwebtoken');
 //config.jwtSecret

@@ -2,7 +2,7 @@ import router from './index'
 //获取vuex数据
 import store from '../store/index'
 router.beforeEach((to,from,next)=>{
-  //1、判断是否需要登录
+  //1、判断目标页面是否需要登录
   if(to.matched.some(ele=>ele.meta.isLogin)){
     //2.判断当前用户是否已经登录
     let token=store.state.loginModule.userinfo.token;
@@ -15,3 +15,4 @@ router.beforeEach((to,from,next)=>{
     next();
   }
 });
+// 路由守卫（导航守卫），用于控制页面访问权限
